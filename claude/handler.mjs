@@ -1,6 +1,4 @@
-import { extractDocumentText } from '../../utils/extract.mjs';
-
-async function formatAttachments(text, attachments) {
+async function formatAttachments(text, attachments, extractDocumentText) {
   const content = [];
 
   for (const att of attachments) {
@@ -27,7 +25,7 @@ async function formatAttachments(text, attachments) {
   return content;
 }
 
-export async function call(secrets, messages, attachments, effort = 'medium', systemPrompt = '', webSearch = false, model = '') {
+export async function call(secrets, messages, attachments, effort = 'medium', systemPrompt = '', webSearch = false, model = '', utils = {}) {
   const apiKey = await secrets.get('ANTHROPIC_API_MAIN');
 
   const formatted = [];
@@ -36,7 +34,7 @@ export async function call(secrets, messages, attachments, effort = 'medium', sy
     const isLast = i === messages.length - 1;
 
     if (isLast && m.role === 'user' && attachments?.length) {
-      const content = await formatAttachments(m.content, attachments);
+      const content = await formatAttachments(m.content, attachments, utils.extractDocumentText);
       formatted.push({ role: m.role, content });
     } else {
       formatted.push({ role: m.role, content: m.content });

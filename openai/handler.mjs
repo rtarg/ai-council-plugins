@@ -1,5 +1,3 @@
-import { extractDocumentText } from '../../utils/extract.mjs';
-
 function formatAttachments(text, attachments) {
   const content = [];
   if (text) content.push({ type: 'text', text });
@@ -65,7 +63,8 @@ async function callOpenAIResponses(apiKey, formatted, systemPrompt, model) {
   return text;
 }
 
-export async function call(secrets, messages, attachments, effort = 'medium', systemPrompt = '', webSearch = false, model = '') {
+export async function call(secrets, messages, attachments, effort = 'medium', systemPrompt = '', webSearch = false, model = '', utils = {}) {
+  const { extractDocumentText } = utils;
   const apiKey = await secrets.get('OPENAI_MAIN_KEY');
 
   const formatted = [];

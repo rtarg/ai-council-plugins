@@ -1,6 +1,4 @@
-import { extractDocumentText } from '../../utils/extract.mjs';
-
-async function formatAttachments(text, attachments) {
+async function formatAttachments(text, attachments, extractDocumentText) {
   const parts = [];
   if (text) parts.push({ text });
 
@@ -18,7 +16,7 @@ async function formatAttachments(text, attachments) {
   return parts;
 }
 
-export async function call(secrets, messages, attachments, effort = 'medium', systemPrompt = '', webSearch = false, model = '') {
+export async function call(secrets, messages, attachments, effort = 'medium', systemPrompt = '', webSearch = false, model = '', utils = {}) {
   const apiKey = await secrets.get('GEMINI_API_KEY');
 
   const contents = [];
@@ -28,7 +26,7 @@ export async function call(secrets, messages, attachments, effort = 'medium', sy
     const role = m.role === 'assistant' ? 'model' : 'user';
 
     if (isLast && m.role === 'user' && attachments?.length) {
-      const parts = await formatAttachments(m.content, attachments);
+      const parts = await formatAttachments(m.content, attachments, utils.extractDocumentText);
       contents.push({ role, parts });
     } else {
       contents.push({ role, parts: [{ text: m.content }] });
