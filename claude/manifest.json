@@ -1,0 +1,29 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "version": "1.0.0",
+  "defaultModel": "claude-sonnet-5-5",
+  "models": [
+    { "id": "claude-sonnet-5-5", "label": "Sonnet 5.5" }
+  ],
+  "capabilities": {
+    "effort": true,
+    "webSearch": true,
+    "fileUpload": true
+  },
+  "auth": {
+    "required": true,
+    "envVar": "ANTHROPIC_API_MAIN",
+    "label": "Claude (Anthropic)"
+  },
+  "ui": {
+    "color": "#f97316",
+    "bgColor": "#7c2d12",
+    "order": 2,
+    "portraits": {
+      "default": "portrait.png",
+      "discussFront": "portrait-discuss-front.png",
+      "discussSide": "portrait-discuss-side.png"
+    }
+  }
+}

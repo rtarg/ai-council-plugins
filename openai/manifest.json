@@ -1,0 +1,29 @@
+{
+  "id": "openai",
+  "name": "ChatGPT",
+  "version": "1.0.0",
+  "defaultModel": "gpt-4o",
+  "models": [
+    { "id": "gpt-4o", "label": "GPT-4o" }
+  ],
+  "capabilities": {
+    "effort": false,
+    "webSearch": true,
+    "fileUpload": true
+  },
+  "auth": {
+    "required": true,
+    "envVar": "OPENAI_MAIN_KEY",
+    "label": "OpenAI"
+  },
+  "ui": {
+    "color": "#34d399",
+    "bgColor": "#1a5632",
+    "order": 0,
+    "portraits": {
+      "default": "portrait.png",
+      "discussFront": "portrait-discuss-front.png",
+      "discussSide": "portrait-discuss-side.png"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "gemini",
+  "name": "Gemini",
+  "version": "1.0.0",
+  "defaultModel": "gemini-3.5-flash",
+  "models": [
+    { "id": "gemini-3.5-flash", "label": "3.5 Flash" }
+  ],
+  "capabilities": {
+    "effort": true,
+    "webSearch": true,
+    "fileUpload": true
+  },
+  "auth": {
+    "required": true,
+    "envVar": "GEMINI_API_KEY",
+    "label": "Gemini (Google)"
+  },
+  "ui": {
+    "color": "#38bdf8",
+    "bgColor": "#1a4a6b",
+    "order": 1,
+    "portraits": {
+      "default": "portrait.png",
+      "discussFront": "portrait-discuss-front.png",
+      "discussSide": "portrait-discuss-side.png"
+    }
+  }
+}
