@@ -1,9 +1,10 @@
 {
   "id": "openai",
   "name": "ChatGPT",
-  "version": "1.0.0",
-  "defaultModel": "gpt-4o",
+  "version": "1.1.0",
+  "defaultModel": "gpt-6.2-astra",
   "models": [
+    { "id": "gpt-6.2-astra", "label": "GPT-6.2 Astra" },
     { "id": "gpt-4o", "label": "GPT-4o" }
   ],
   "capabilities": {

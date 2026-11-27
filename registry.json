@@ -3,8 +3,8 @@
     {
       "id": "openai",
       "name": "ChatGPT",
-      "version": "1.0.0",
-      "description": "OpenAI GPT-4o provider",
+      "version": "1.1.0",
+      "description": "OpenAI GPT-6.2 Astra and GPT-4o provider",
       "baseUrl": "https://raw.githubusercontent.com/rtarg/ai-council-plugins/main/openai",
       "files": ["manifest.json", "handler.mjs", "portrait.png", "portrait-discuss-front.png", "portrait-discuss-side.png"]
     },
@@ -19,8 +19,8 @@
     {
       "id": "claude",
       "name": "Claude",
-      "version": "1.0.0",
-      "description": "Anthropic Claude Sonnet provider",
+      "version": "1.1.0",
+      "description": "Anthropic Claude Fable 5.2, Opus 5.5, and Sonnet 5.5 provider",
       "baseUrl": "https://raw.githubusercontent.com/rtarg/ai-council-plugins/main/claude",
       "files": ["manifest.json", "handler.mjs", "portrait.png", "portrait-discuss-front.png", "portrait-discuss-side.png"]
     }
